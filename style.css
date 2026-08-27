@@ -1,0 +1,1653 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff9fca;
+  --pink-dark: #e969a6;
+  --pink-light: #ffe0ee;
+
+  --blue: #67d9e7;
+  --blue-dark: #31aebd;
+  --blue-light: #ddfaff;
+
+  --yellow: #fff1a9;
+  --purple: #e9dcff;
+
+  --cream: #fffdf5;
+  --white: #ffffff;
+
+  --text: #555064;
+  --muted: #918595;
+
+  --dark: #4c485b;
+  --green: #63c998;
+
+  --shadow: 10px 12px 0 rgba(255, 155, 201, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Baloo 2", sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 190, 220, .25) 0 2px,
+      transparent 3px
+    ) 0 0 / 30px 30px,
+
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(100, 220, 230, .18) 0 2px,
+      transparent 3px
+    ) 0 0 / 35px 35px,
+
+    var(--cream);
+
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 99;
+
+  opacity: .04;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, .2) 4px
+    );
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+.section {
+  padding: 130px 7vw;
+  position: relative;
+}
+
+
+/* ===================================
+   SECTION HEADER
+=================================== */
+
+.section-header {
+  max-width: 1000px;
+  margin: auto auto 60px;
+}
+
+.section-header > span {
+  display: inline-block;
+
+  padding: 7px 15px;
+
+  background: white;
+
+  border: 3px solid var(--pink);
+
+  border-radius: 10px 20px 14px 18px;
+
+  color: var(--pink-dark);
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  box-shadow:
+    5px 5px 0 rgba(255, 160, 200, .25);
+
+  transform: rotate(-2deg);
+}
+
+.section-header h2 {
+  margin-top: 20px;
+
+  font-family: "Fredoka";
+
+  font-size: clamp(50px, 7vw, 85px);
+
+  line-height: .9;
+
+  color: var(--text);
+
+  letter-spacing: -3px;
+}
+
+.section-header h2 em {
+  color: var(--pink-dark);
+  font-style: normal;
+}
+
+.section-header p {
+  margin-top: 18px;
+
+  font-size: 18px;
+
+  color: var(--muted);
+
+  max-width: 600px;
+}
+
+
+/* ===================================
+   BOOT SCREEN
+=================================== */
+
+#bootScreen {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: grid;
+
+  place-items: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      #ffe2ef,
+      transparent 40%
+    ),
+    #fffdf6;
+
+  transition:
+    opacity .8s ease,
+    visibility .8s ease;
+}
+
+#bootScreen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.boot-box {
+  width: min(620px, 90%);
+
+  text-align: center;
+}
+
+.boot-small {
+  color: #9b7890;
+
+  font-family: "Fredoka";
+
+  letter-spacing: 2px;
+
+  font-size: 13px;
+}
+
+.boot-box h1 {
+  margin-top: 12px;
+
+  font-family: "Fredoka";
+
+  font-size: clamp(60px, 12vw, 120px);
+
+  line-height: .85;
+
+  letter-spacing: -5px;
+
+  color: var(--text);
+
+  text-shadow:
+    6px 6px 0 rgba(255, 159, 202, .35);
+}
+
+.access {
+  margin: 20px auto;
+
+  display: inline-block;
+
+  padding: 7px 20px;
+
+  border-radius: 999px;
+
+  background: #ddfaec;
+
+  color: #42a873;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+}
+
+.boot-terminal {
+  text-align: left;
+
+  background: #514d60;
+
+  color: #eee;
+
+  border-radius: 15px;
+
+  padding: 20px;
+
+  font-family: monospace;
+
+  font-size: 13px;
+
+  box-shadow:
+    8px 8px 0 rgba(255, 159, 202, .25);
+}
+
+.boot-terminal p {
+  margin: 5px 0;
+}
+
+.green {
+  color: var(--green);
+}
+
+
+/* BOOT CINNAMON ROLL */
+
+.roll-intro {
+  width: 90px;
+  height: 90px;
+
+  margin: 18px auto;
+
+  display: grid;
+  place-items: center;
+
+  animation:
+    introRoll 1.2s ease-in-out infinite alternate;
+}
+
+.roll-intro img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+
+  filter:
+    drop-shadow(
+      4px 6px 0 rgba(232, 115, 170, .25)
+    );
+}
+
+@keyframes introRoll {
+  from {
+    transform:
+      translateX(-35px)
+      rotate(-8deg);
+  }
+
+  to {
+    transform:
+      translateX(35px)
+      rotate(8deg);
+  }
+}
+
+#enterBtn {
+  border: 0;
+
+  cursor: pointer;
+
+  padding: 14px 25px;
+
+  border-radius: 999px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff9fc9,
+      #ffc4df
+    );
+
+  box-shadow:
+    0 6px 0 #dc77a8;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  transition: .2s;
+}
+
+#enterBtn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 0 #dc77a8;
+}
+
+
+/* ===================================
+   NAVBAR
+=================================== */
+
+.navbar {
+  position: fixed;
+
+  z-index: 100;
+
+  top: 15px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(1150px, calc(100% - 30px));
+
+  padding: 10px 16px 10px 22px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border: 2px solid white;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 253, 250, .82);
+
+  backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 8px 30px rgba(80, 70, 90, .10);
+}
+
+.logo {
+  font-family: "Fredoka";
+
+  font-size: 22px;
+
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--pink-dark);
+}
+
+.navbar nav {
+  display: flex;
+
+  gap: 22px;
+}
+
+.navbar nav a {
+  font-weight: 700;
+
+  color: #777080;
+
+  font-size: 14px;
+
+  transition: .2s;
+}
+
+.navbar nav a:hover {
+  color: var(--pink-dark);
+
+  transform: translateY(-2px);
+}
+
+.menu-button {
+  display: none;
+
+  border: 0;
+
+  background: var(--pink-light);
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  color: var(--text);
+
+  cursor: pointer;
+}
+
+
+/* ===================================
+   CINNAMON ROLL MASCOT
+=================================== */
+
+#mascot {
+  position: fixed;
+
+  z-index: 90;
+
+  left: 0;
+
+  bottom: 80px;
+
+  width: 85px;
+
+  height: 110px;
+
+  pointer-events: none;
+
+  transition:
+    transform .55s cubic-bezier(.2, .8, .2, 1);
+}
+
+.mascot-body {
+  width: 78px;
+  height: 78px;
+
+  display: grid;
+  place-items: center;
+
+  pointer-events: auto;
+
+  cursor: pointer;
+
+  animation:
+    mascotBounce 1.8s ease-in-out infinite;
+}
+
+.mascot-body img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+
+  filter:
+    drop-shadow(
+      4px 6px 0 rgba(232, 115, 170, .25)
+    );
+}
+
+@keyframes mascotBounce {
+  0%, 100% {
+    transform:
+      translateY(0)
+      rotate(-4deg);
+  }
+
+  50% {
+    transform:
+      translateY(-9px)
+      rotate(4deg);
+  }
+}
+
+.mascot-bubble {
+  position: absolute;
+
+  bottom: 80px;
+
+  left: 35px;
+
+  width: 155px;
+
+  padding: 8px 12px;
+
+  border-radius:
+    15px 15px 15px 4px;
+
+  background: white;
+
+  border: 2px solid var(--pink);
+
+  color: #8b637b;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  opacity: 0;
+
+  transform: translateY(8px);
+
+  transition: .3s;
+
+  pointer-events: none;
+}
+
+#mascot:hover .mascot-bubble {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+
+/* ===================================
+   HERO
+=================================== */
+
+.hero {
+  min-height: 100vh;
+
+  padding:
+    170px 7vw
+    130px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.1fr
+    .9fr;
+
+  align-items: center;
+
+  gap: 70px;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      #ffe2ef,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 70%,
+      #ddfaff,
+      transparent 35%
+    );
+}
+
+.hero-left {
+  max-width: 650px;
+}
+
+.system-label {
+  color: #9d7b92;
+
+  font-size: 13px;
+
+  letter-spacing: 2px;
+}
+
+.identity-label {
+  margin-top: 25px;
+
+  display: inline-block;
+
+  padding: 7px 14px;
+
+  background: white;
+
+  border: 3px solid var(--blue);
+
+  border-radius:
+    10px 20px 15px 20px;
+
+  color: var(--blue-dark);
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 25px 0;
+
+  font-family: "Fredoka";
+
+  font-size:
+    clamp(80px, 13vw, 155px);
+
+  line-height: .73;
+
+  letter-spacing: -8px;
+
+  color: var(--text);
+
+  text-shadow:
+    7px 7px 0 rgba(255, 157, 202, .35);
+}
+
+.hero h1 span {
+  color: var(--pink-dark);
+
+  display: block;
+}
+
+.hero-description {
+  padding: 18px 23px;
+
+  width: min(470px, 100%);
+
+  border: 3px solid var(--blue);
+
+  border-radius: 25px;
+
+  background:
+    rgba(255, 255, 255, .78);
+
+  box-shadow:
+    7px 7px 0 rgba(255, 157, 202, .25);
+
+  transform: rotate(-1deg);
+}
+
+.hero-description strong {
+  color: var(--pink-dark);
+
+  font-family: "Fredoka";
+
+  font-size: 20px;
+}
+
+.hero-description p {
+  margin-top: 3px;
+
+  color: var(--muted);
+
+  font-size: 16px;
+}
+
+.hero-buttons {
+  margin-top: 30px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.main-button,
+.secondary-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 12px 21px;
+
+  border-radius: 999px;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.main-button {
+  background:
+    linear-gradient(
+      135deg,
+      #ff9fc9,
+      #ffc5df
+    );
+
+  color: white;
+
+  border: 2px solid #ff91bd;
+
+  box-shadow:
+    0 5px 0 #df75a8;
+}
+
+.secondary-button {
+  background: white;
+
+  color: #7d6575;
+
+  border: 2px solid #a8e8ed;
+
+  box-shadow:
+    0 5px 0 #d2f5f7;
+}
+
+.main-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ===================================
+   HERO TERMINAL
+=================================== */
+
+.hero-terminal {
+  border: 4px solid var(--dark);
+
+  border-radius: 22px;
+
+  background: #fff;
+
+  box-shadow:
+    14px 15px 0 rgba(255, 157, 202, .25);
+
+  transform: rotate(2deg);
+
+  overflow: hidden;
+}
+
+.terminal-top,
+.window-header {
+  height: 45px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 16px;
+
+  background: var(--dark);
+
+  color: white;
+
+  font-family: monospace;
+
+  font-size: 13px;
+}
+
+.terminal-content {
+  min-height: 410px;
+
+  padding: 25px;
+
+  background: #fffdf9;
+
+  font-family: monospace;
+
+  font-size: 14px;
+
+  line-height: 1.55;
+}
+
+.terminal-green {
+  color: #3eaa7c;
+}
+
+.terminal-pink {
+  color: var(--pink-dark);
+}
+
+.indent {
+  padding-left: 18px;
+}
+
+.scroll-text {
+  position: absolute;
+
+  bottom: 40px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  color: #a18496;
+}
+
+
+/* ===================================
+   ABOUT
+=================================== */
+
+.about {
+  background:
+    linear-gradient(
+      180deg,
+      #fffdf6,
+      #fff6fb
+    );
+}
+
+.about-grid {
+  max-width: 1100px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    .8fr 1.2fr;
+
+  gap: 70px;
+
+  align-items: center;
+}
+
+
+/* PHOTO */
+
+.photo-card {
+  background: white;
+
+  padding: 15px;
+
+  box-shadow:
+    12px 15px 0 rgba(255, 160, 202, .22);
+
+  transform: rotate(-4deg);
+
+  border: 1px solid #eee;
+}
+
+.photo-label {
+  font-family: monospace;
+
+  font-size: 10px;
+
+  color: #a18596;
+
+  padding-bottom: 10px;
+}
+
+.photo-container {
+  aspect-ratio: 4 / 4.7;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dffaff,
+      #ffdceb
+    );
+}
+
+.photo-container img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.photo-caption {
+  text-align: center;
+
+  padding: 13px;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  font-size: 23px;
+}
+
+
+/* PROFILE */
+
+.profile-card {
+  padding: 35px;
+
+  background: white;
+
+  border: 3px solid var(--blue);
+
+  border-radius:
+    15px 35px 20px 35px;
+
+  box-shadow: var(--shadow);
+
+  transform: rotate(1deg);
+}
+
+.profile-row {
+  display: grid;
+
+  grid-template-columns:
+    120px 1fr;
+
+  gap: 20px;
+
+  padding: 17px 0;
+
+  border-bottom:
+    2px dashed #eadde5;
+}
+
+.profile-row:last-child {
+  border-bottom: 0;
+}
+
+.profile-row span {
+  font-family: "Fredoka";
+
+  font-size: 12px;
+
+  letter-spacing: 1px;
+
+  color: #a07d91;
+}
+
+.profile-row strong {
+  color: var(--text);
+
+  font-family: "Fredoka";
+
+  font-size: 17px;
+}
+
+
+/* CREATIVE CARD */
+
+.creative-card {
+  max-width: 1100px;
+
+  margin: 80px auto 0;
+
+  padding: 50px;
+
+  background: white;
+
+  border: 3px dashed #f2a7c9;
+
+  border-radius:
+    35px 12px 35px 18px;
+
+  box-shadow:
+    8px 10px 0 rgba(255, 170, 205, .15);
+}
+
+.creative-number {
+  font-family: monospace;
+
+  color: #a17e93;
+
+  font-size: 12px;
+}
+
+.creative-card h3 {
+  margin: 15px 0;
+
+  font-family: "Fredoka";
+
+  font-size: 45px;
+}
+
+.creative-card h3 span {
+  color: var(--pink-dark);
+}
+
+.creative-card p {
+  max-width: 850px;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+
+  color: #797282;
+
+  margin-bottom: 15px;
+}
+
+.interest-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 12px;
+
+  margin-top: 30px;
+}
+
+.interest-grid div {
+  padding: 18px;
+
+  background: var(--pink-light);
+
+  border-radius: 20px;
+
+  color: #a65e82;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.interest-grid div:nth-child(2) {
+  background: var(--blue-light);
+
+  color: var(--blue-dark);
+}
+
+.interest-grid div:nth-child(3) {
+  background: #fff4b5;
+
+  color: #98833b;
+}
+
+.interest-grid div:nth-child(4) {
+  background: var(--purple);
+
+  color: #8468af;
+}
+
+.interest-grid span {
+  display: block;
+
+  font-size: 27px;
+
+  margin-bottom: 4px;
+}
+
+
+/* ===================================
+   EDUCATION
+=================================== */
+
+.education {
+  background: #eafcff;
+}
+
+.timeline {
+  max-width: 950px;
+
+  margin: auto;
+}
+
+.timeline-item {
+  display: grid;
+
+  grid-template-columns:
+    65px 20px 1fr;
+
+  gap: 20px;
+
+  min-height: 180px;
+}
+
+.timeline-number {
+  width: 55px;
+
+  height: 55px;
+
+  display: grid;
+
+  place-items: center;
+
+  background: white;
+
+  border: 3px solid var(--blue);
+
+  border-radius: 50%;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  color: var(--blue-dark);
+
+  z-index: 2;
+}
+
+.timeline-line {
+  width: 3px;
+
+  height: 100%;
+
+  background: #9ce7ed;
+
+  margin: auto;
+}
+
+.education-card {
+  padding: 25px 30px;
+
+  background: white;
+
+  border: 3px solid var(--blue);
+
+  border-radius: 20px;
+
+  box-shadow:
+    7px 8px 0 rgba(90, 210, 225, .15);
+
+  margin-bottom: 30px;
+}
+
+.education-card.pink {
+  border-color: var(--pink);
+
+  box-shadow:
+    7px 8px 0 rgba(255, 160, 202, .18);
+}
+
+.education-card.current {
+  border-color: #d8bdff;
+
+  box-shadow:
+    7px 8px 0 rgba(195, 160, 240, .16);
+}
+
+.education-status {
+  font-family: monospace;
+
+  font-size: 11px;
+
+  color: #9a7b90;
+}
+
+.education-card h3 {
+  margin: 6px 0;
+
+  font-family: "Fredoka";
+
+  font-size: 29px;
+
+  color: var(--text);
+}
+
+.education-card p {
+  color: var(--muted);
+
+  font-size: 17px;
+}
+
+.education-tags {
+  display: flex;
+
+  gap: 7px;
+
+  margin-top: 12px;
+}
+
+.education-tags span {
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  background: var(--blue-light);
+
+  color: var(--blue-dark);
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.now-building {
+  max-width: 950px;
+
+  margin: 30px auto 0;
+
+  padding: 20px;
+
+  border-radius: 20px;
+
+  background: #fff;
+
+  border: 2px dashed var(--pink);
+
+  color: #7c7381;
+
+  line-height: 1.6;
+}
+
+.now-building span {
+  color: var(--pink-dark);
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+}
+
+
+/* ===================================
+   SKILLS
+=================================== */
+
+.skills {
+  background: #fffdf6;
+}
+
+.skills-window {
+  max-width: 950px;
+
+  margin: auto;
+
+  border: 4px solid var(--dark);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  box-shadow:
+    13px 14px 0 rgba(255, 157, 202, .25);
+}
+
+.skills-content {
+  padding: 35px;
+
+  background: white;
+}
+
+.skill-item {
+  display: grid;
+
+  grid-template-columns:
+    170px 1fr 35px;
+
+  gap: 15px;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  font-family: "Fredoka";
+
+  font-size: 12px;
+}
+
+.skill-bar {
+  height: 14px;
+
+  background: #eee9ee;
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.skill-bar i {
+  display: block;
+
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--pink),
+      var(--blue)
+    );
+
+  border-radius: inherit;
+}
+
+.skill-item b {
+  color: #9a6e86;
+}
+
+.skill-stickers {
+  max-width: 950px;
+
+  margin: 45px auto 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.skill-stickers span {
+  padding: 13px 20px;
+
+  background: var(--pink-light);
+
+  border: 2px solid #f49cc2;
+
+  border-radius:
+    40% 60% 50% 45%;
+
+  font-family: "Fredoka";
+
+  font-weight: 700;
+
+  color: #bc668e;
+
+  transform: rotate(-2deg);
+
+  box-shadow:
+    5px 5px 0 rgba(255, 160, 202, .16);
+}
+
+.skill-stickers span:nth-child(2n) {
+  background: var(--blue-light);
+
+  border-color: #74dce7;
+
+  color: var(--blue-dark);
+
+  transform: rotate(3deg);
+}
+
+
+/* ===================================
+   PROJECTS
+=================================== */
+
+.projects {
+  background:
+    linear-gradient(
+      180deg,
+      #fff3fa,
+      #eafcff
+    );
+}
+
+.project-card {
+  max-width: 1100px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  overflow: hidden;
+
+  background: white;
+
+  border: 3px solid var(--pink);
+
+  border-radius: 30px;
+
+  box-shadow:
+    13px 15px 0 rgba(255, 160, 202, .2);
+}
+
+.project-visual {
+  min-height: 420px;
+
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      white 0 3px,
+      transparent 4px
+    ) 0 0 / 40px 40px,
+
+    linear-gradient(
+      135deg,
+      #ffd2e6,
+      #dffaff
+    );
+}
+
+.project-label {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  background: white;
+
+  color: var(--pink-dark);
+
+  font-family: "Fredoka";
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.cd-disc {
+  position: absolute;
+
+  right: 25px;
+  top: 20px;
+
+  font-size: 58px;
+
+  transform: rotate(15deg);
+
+  filter:
+    drop-shadow(
+      5px 6px 0 rgba(230, 110, 160, .2)
+    );
+}
+
+.recipe-window {
+  width: 70%;
+
+  padding: 35px 15px;
+
+  text-align: center;
+
+  background: #fffdf6;
+
+  border: 4px solid var(--blue);
+
+  border-radius: 25px;
+
+  box-shadow:
+    8px 9px 0 rgba(255, 155, 199, .3);
+
+  transform: rotate(-3deg);
+}
+
+.recipe-window span {
+  display: block;
+
+  color: var(--blue-dark);
+
+  font-family: "Fredoka";
+
+  font-size: 17px;
+
+  letter-spacing: 3px;
+}
+
+.recipe-window strong {
+  display: block;
+
+  color: var(--pink-dark);
+
+  font-family: "Fredoka";
+
+  font-size: 38px;
+
+  line-height: 1;
+}
+
+.recipe-window small {
+  display: block;
+
+  margin-top: 12px;
+
+  color: #8e7a8a;
+
+  font-weight: 700;
+
+  font-size: 11px;
+}
+
+.project-details {
+  padding: 55px 45px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.project-number {
+  color: #a47d91;
+
+  font-family: monospace;
+
+  font-size: 12px;
+}
+
+.project-details h3 {
+  margin: 10px 0;
+
+  font-family: "Fredoka";
+
+  font-size: 47px;
+
+  line-height: .95;
+
+  color: var(--text);
+}
+
+.project-details > p {
+  color: #7d7584;
+
+  font-size: 17px;
+
+  line-height: 1.6;
+}
+
+.project-tags {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin: 20px 0;
+}
+
+.project-tags span {
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background: var(--pink-light);
+
+  color: #a96383;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.project-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 5px;
+}
+
+
+/* ===================================
+   SHELL
+=================================== */
+
+.project-shell {
+  max-width: 1100px;
+
+  margin: 55px auto 0;
+
+  border: 4px solid var(--dark);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  background: #fff;
+
+  box-shadow:
+    10px 12px 0 rgba(100, 210, 225, .15);
+}
+
+#shellOutput {
+  padding: 25px;
+
+  min-height: 230px;
+
+  max-height: 330px;
+
+  overflow-y: auto;
+
+  background: #fffdf8;
+
+  font-family: monospace;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.muted {
+  color: #9b8895;
+}
+
+.shell-input {
+  display: flex;
+
+  gap: 10px;
+
+  padding: 14px 20px;
+
+  background: #f9f6f3;
+
+  border-top:
+    2px dashed #e4dce2;
+
+  font-family: monospace;
+}
+
+.shell-input input {
+  border: 0;
+
+  outline: 0;
+
+  background: transparent;
+
+  flex: 1;
+
+  color: var(--text);
+
+  font-family: monospace;
+}
+
+
+/* ===================================
+   CONTACT
+=====================
